@@ -1003,6 +1003,8 @@ and `events`. `setHtml()` applies `option` handlers after updating the DOM.
 ### setup
 
 Configure defaults, option handlers and DOM events, then apply options.
+An option with an `undefined` value is treated as not provided and falls
+back to the default value.
 
 |Name   |Desc                             |
 |-------|---------------------------------|
@@ -1012,7 +1014,8 @@ Configure defaults, option handlers and DOM events, then apply options.
 
 #### defaults
 
-Default option values. Can also be a function returning an object.
+Default option values. Can also be a function returning an object, which
+is called with the component as `this`.
 
 #### option
 

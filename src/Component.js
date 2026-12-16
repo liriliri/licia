@@ -16,6 +16,8 @@
  * ### setup
  *
  * Configure defaults, option handlers and DOM events, then apply options.
+ * An option with an `undefined` value is treated as not provided and falls
+ * back to the default value.
  *
  * |Name   |Desc                             |
  * |-------|---------------------------------|
@@ -25,7 +27,8 @@
  *
  * #### defaults
  *
- * Default option values. Can also be a function returning an object.
+ * Default option values. Can also be a function returning an object, which
+ * is called with the component as `this`.
  *
  * #### option
  *
@@ -211,7 +214,7 @@
  * }
  */
 
-_('Emitter $ $event each extend isStr isFn isUndef types');
+_('Emitter $ $event each extend isStr isFn isUndef types defaults');
 
 exports = Emitter.extend({
     className: 'Component',
@@ -224,10 +227,14 @@ exports = Emitter.extend({
         this.options = {};
     },
     setup(config = {}, options = {}) {
-        const { defaults, option, events } = config;
+        const { option, events } = config;
+        const defaultValues = getDefaults(config.defaults, this);
 
         this.option = option;
-        this.options = extend({}, getDefaults(defaults, this), options);
+        this.options = defaults(
+            extend({}, defaultValues, options),
+            defaultValues
+        );
         this._bindEvents(events);
 
         return this;
@@ -330,10 +337,10 @@ exports = Emitter.extend({
     }
 });
 
-function getDefaults(defaults, comp) {
-    if (isFn(defaults)) {
-        return defaults.call(comp) || {};
+function getDefaults(defs, comp) {
+    if (isFn(defs)) {
+        return defs.call(comp) || {};
     }
 
-    return defaults || {};
+    return defs || {};
 }

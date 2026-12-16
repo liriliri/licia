@@ -66,6 +66,86 @@ it('defaults function', function() {
     component.destroy();
 });
 
+it('undefined option falls back to default', function() {
+    const container = document.createElement('div');
+
+    class Comp extends Component {
+        constructor(container, options) {
+            super(container);
+            this.setup(
+                {
+                    defaults: { n: 1, s: 'x', o: null }
+                },
+                options
+            );
+        }
+    }
+
+    const component = new Comp(container, { n: undefined, s: 'y', o: null });
+    expect(component.getOption('n')).to.equal(1);
+    expect(component.getOption('s')).to.equal('y');
+    expect(component.getOption('o')).to.equal(null);
+
+    component.destroy();
+});
+
+it('setOption to undefined', function() {
+    const container = document.createElement('div');
+
+    class Comp extends Component {
+        constructor(container, options) {
+            super(container);
+            this.setup(
+                {
+                    defaults: { n: 1 }
+                },
+                options
+            );
+        }
+    }
+
+    const component = new Comp(container);
+    expect(component.getOption('n')).to.equal(1);
+
+    component.setOption('n', undefined);
+    expect(component.getOption('n')).to.be.undefined;
+
+    component.destroy();
+});
+
+it('option handlers run in defaults order', function() {
+    const container = document.createElement('div');
+    const calls = [];
+
+    class Comp extends Component {
+        constructor(container, options) {
+            super(container);
+            this.setup(
+                {
+                    defaults: { value: 0, disabled: false },
+                    option: {
+                        value: this.onValue,
+                        disabled: this.onDisabled
+                    }
+                },
+                options
+            );
+            this.setHtml('<span></span>');
+        }
+        onValue = () => {
+            calls.push('value');
+        };
+        onDisabled = () => {
+            calls.push('disabled');
+        };
+    }
+
+    const component = new Comp(container, { disabled: true });
+    expect(calls).to.eql(['value', 'disabled']);
+
+    component.destroy();
+});
+
 it('events hash', function() {
     const container = document.createElement('div');
     document.body.appendChild(container);

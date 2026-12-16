@@ -1,3 +1,7 @@
+## v1.50.2 (16 Dec 2026)
+
+* fix(Component): fall back to the default value when an option is undefined
+
 ## v1.50.1 (28 Nov 2026)
 
 * fix(Component): rename option change event to changeOption

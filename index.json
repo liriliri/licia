@@ -335,7 +335,8 @@
             "extend",
             "isStr",
             "isFn",
-            "isUndef"
+            "isUndef",
+            "defaults"
         ],
         "description": "Imperative UI component base class, inspired by Backbone.View.",
         "env": [
