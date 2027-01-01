@@ -45,10 +45,12 @@ exports = {
         str = trim(str).replace(regIllegalChars, '');
 
         each(str.split('&'), function(param) {
+            if (!param) return;
+
             const parts = param.split('=');
 
             let key = parts.shift(),
-                val = parts.length > 0 ? parts.join('=') : null;
+                val = parts.length > 0 ? parts.join('=') : '';
 
             key = decodeURIComponent(key);
             val = decodeURIComponent(val);

@@ -10,6 +10,8 @@ it('parse', function() {
     expect(query.parse('te%20st=te%20st')).to.eql({
         'te st': 'te st'
     });
+    expect(query.parse('')).to.eql({});
+    expect(query.parse('debug&foo=bar&')).to.eql({ debug: '', foo: 'bar' });
 });
 
 it('stringify', function() {
